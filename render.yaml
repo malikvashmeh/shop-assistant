@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: shopassist-backend
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python3 backend/main.py
+    healthCheckPath: /health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 1
+
+  - type: web
+    name: shopassist-frontend
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run frontend/app.py --server.port $PORT --server.address 0.0.0.0
+    envVars:
+      - key: BACKEND_URL
+        value: https://shopassist-backend.onrender.com
+      - key: GEMINI_API_KEY
+        sync: false
