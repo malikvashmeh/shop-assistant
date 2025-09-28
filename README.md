@@ -1,195 +1,197 @@
-# ShopAssist AI - Multi-Agent E-Commerce Support System
+# 🛍️ ShopAssist AI - Multi-Agent E-commerce Chatbot
 
-A deployable multi-agent e-commerce chatbot system built with CrewAI and Gemini API that provides intelligent customer support, product recommendations, order tracking, and payment verification.
+A sophisticated multi-agent e-commerce chatbot system built with FastAPI, Streamlit, and powered by Google's Gemini AI. The system provides intelligent customer support through specialized AI agents for different e-commerce tasks.
 
-## 🚀 Features
+## ✨ Features
 
-- **Multi-Agent Architecture**: 5 specialized AI agents working together
-- **Customer Support**: Intelligent query routing and general support
-- **Product Recommendations**: AI-powered product suggestions and accessories
-- **Order Tracking**: Real-time order status and shipping information
-- **Payment Verification**: Payment status checking and refund processing
-- **Return Management**: Return eligibility and process assistance
-- **Modern UI**: Beautiful Streamlit frontend with real-time chat
-- **RESTful API**: FastAPI backend with comprehensive endpoints
-- **Mock Database**: SQLite database with realistic e-commerce data
+- **🤖 Multi-Agent Architecture**: 5 specialized AI agents for different e-commerce tasks
+- **💬 Natural Language Interface**: Chat-based interaction with intelligent routing
+- **📦 Order Tracking**: Real-time order status and shipping information
+- **🛒 Product Recommendations**: Smart product suggestions based on user queries
+- **💳 Payment Verification**: Secure payment status checking
+- **🔄 Return Management**: Return eligibility and process guidance
+- **🎨 Modern UI**: Clean, responsive Streamlit frontend
+- **🔒 Secure**: API keys and sensitive data properly protected
 
-## 🤖 Agents
+## 🤖 AI Agents
 
-1. **Customer Support Agent**: Front-facing chatbot that routes queries
-2. **Product Recommendation Agent**: Suggests products and accessories
-3. **Order Tracking Agent**: Provides order status and shipping updates
-4. **Payment Verification Agent**: Handles payment verification and refunds
-5. **Return Agent**: Manages returns, exchanges, and refunds
-
-## 🛠️ Tech Stack
-
-- **Backend**: FastAPI
-- **Frontend**: Streamlit
-- **AI Framework**: CrewAI
-- **LLM**: Google Gemini API
-- **Database**: SQLite
-- **Deployment**: Ready for Railway/Render (backend) and Streamlit Cloud (frontend)
-
-## 📋 Prerequisites
-
-- Python 3.8+
-- Google Gemini API key
-- pip package manager
+| Agent | Purpose | Capabilities |
+|-------|---------|-------------|
+| **Customer Support** | General assistance & routing | FAQ responses, query routing, troubleshooting |
+| **Product Recommendation** | Product suggestions | Recommendations, accessories, price comparisons |
+| **Order Tracking** | Order management | Status tracking, shipping updates, delivery estimates |
+| **Payment Verification** | Payment handling | Status verification, refund processing, transaction details |
+| **Return Agent** | Returns & exchanges | Eligibility checks, return process, refund processing |
 
 ## 🚀 Quick Start
 
+### Prerequisites
+- Python 3.8+
+- Git
+
+### Installation
+
 1. **Clone the repository**
    ```bash
-   git clone <repository-url>
+   git clone <your-repo-url>
    cd multi-agent
    ```
 
-2. **Install dependencies**
+2. **Create virtual environment**
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+   ```
+
+3. **Install dependencies**
    ```bash
    pip install -r requirements.txt
    ```
 
-3. **Set up environment variables**
+4. **Set up environment variables**
    ```bash
    cp .env.example .env
-   # Edit .env and add your GEMINI_API_KEY
+   # Edit .env and add your Gemini API key
    ```
 
-4. **Run the application**
+5. **Initialize database**
    ```bash
-   python main.py
+   python3 database/init_db.py
    ```
 
-5. **Access the application**
+6. **Start the application**
+   ```bash
+   # Start backend (Terminal 1)
+   source .venv/bin/activate
+   python3 backend/main.py
+   
+   # Start frontend (Terminal 2)
+   source .venv/bin/activate
+   streamlit run frontend/app.py --server.port 8501
+   ```
+
+7. **Access the application**
    - Frontend: http://localhost:8501
    - Backend API: http://localhost:8000
-   - API Documentation: http://localhost:8000/docs
+   - API Docs: http://localhost:8000/docs
 
-## 🔧 Manual Setup
+## 🛠️ Tech Stack
 
-If you prefer to run components separately:
+- **Backend**: FastAPI, Uvicorn
+- **Frontend**: Streamlit
+- **AI/ML**: Google Gemini API, CrewAI (simplified)
+- **Database**: SQLite
+- **Language**: Python 3.8+
 
-### Backend (FastAPI)
-```bash
-cd backend
-python main.py
+## �� Project Structure
+
+```
+multi-agent/
+├── agents/                 # AI agent implementations
+│   ├── simplified_agents.py
+│   ├── gemini_config.py
+│   └── ...
+├── backend/               # FastAPI backend
+│   ├── main.py
+│   └── requirements.txt
+├── frontend/              # Streamlit frontend
+│   └── app.py
+├── database/              # Database setup
+│   └── init_db.py
+├── .env.example          # Environment variables template
+├── requirements.txt      # Main dependencies
+├── Procfile             # Deployment configuration
+└── README.md
 ```
 
-### Frontend (Streamlit)
-```bash
-cd frontend
-streamlit run app.py
-```
+## 🔧 Configuration
 
-### Initialize Database
-```bash
-python database/init_db.py
-```
-
-## 📚 API Endpoints
-
-### Main Chat
-- `POST /chat` - Main chat endpoint for all queries
-
-### Order Tracking
-- `GET /track_order/{order_id}` - Track specific order
-
-### Product Recommendations
-- `POST /recommend` - Get product recommendations
-
-### Payment Verification
-- `POST /payment` - Verify payment status
-- `POST /payment/refund` - Process refunds
-
-### Returns
-- `POST /return` - Check return eligibility
-- `POST /return/initiate` - Initiate return process
-
-### System
-- `GET /health` - Health check
-- `GET /agents/capabilities` - Get agent capabilities
-
-## 🎯 Usage Examples
-
-### Chat Interface
-- "I need a laptop for work" → Product recommendations
-- "Track my order ORD-001" → Order tracking
-- "Check payment for order ORD-001" → Payment verification
-- "Can I return order ORD-001?" → Return eligibility
-
-### API Usage
-```python
-import requests
-
-# Chat with the system
-response = requests.post("http://localhost:8000/chat", json={
-    "message": "I need a laptop for work"
-})
-
-# Track an order
-response = requests.get("http://localhost:8000/track_order/ORD-001")
-
-# Get recommendations
-response = requests.post("http://localhost:8000/recommend", json={
-    "message": "I need laptop accessories"
-})
-```
-
-## 🗄️ Database Schema
-
-The system uses SQLite with the following tables:
-- `products` - Product catalog
-- `orders` - Order information
-- `order_items` - Order line items
-- `payments` - Payment records
-
-## 🚀 Deployment
-
-### Backend (Railway/Render)
-1. Create a new project
-2. Connect your GitHub repository
-3. Set environment variables (GEMINI_API_KEY)
-4. Deploy
-
-### Frontend (Streamlit Cloud)
-1. Connect your GitHub repository
-2. Set environment variables
-3. Deploy
-
-## 🔑 Environment Variables
-
+### Environment Variables
+Create a `.env` file with:
 ```env
 GEMINI_API_KEY=your_gemini_api_key_here
 ```
 
-## 📝 Configuration
+### API Endpoints
+- `GET /health` - Health check
+- `GET /agents/capabilities` - Agent capabilities
+- `POST /chat` - Main chat endpoint
+- `GET /track_order/{order_id}` - Track specific order
+- `POST /recommend` - Get product recommendations
+- `POST /payment` - Verify payment
+- `POST /return` - Check return eligibility
 
-The system is configured to use:
-- **Currency**: Pakistani Rupees (PKR)
-- **LLM**: Gemini 1.5 Flash
-- **Database**: SQLite (file-based)
-- **Ports**: Backend (8000), Frontend (8501)
+## 🚀 Deployment
+
+### Railway/Render
+1. Connect your GitHub repository
+2. Set environment variables in the dashboard
+3. Deploy using the Procfile
+
+### Streamlit Cloud
+1. Push to GitHub
+2. Connect repository to Streamlit Cloud
+3. Set environment variables
+4. Deploy
+
+## 🧪 Testing
+
+Run the test suite:
+```bash
+python3 test_system.py
+```
+
+## 📝 Usage Examples
+
+### Chat Interface
+- "I need a laptop for work"
+- "Track my order ORD-001"
+- "Check payment for order ORD-001"
+- "Can I return order ORD-001?"
+
+### API Usage
+```bash
+# Chat with the system
+curl -X POST http://localhost:8000/chat \
+  -H "Content-Type: application/json" \
+  -d '{"message": "I need a laptop"}'
+
+# Track an order
+curl http://localhost:8000/track_order/ORD-001
+```
+
+## 🔒 Security
+
+- API keys stored in environment variables
+- Sensitive files excluded via `.gitignore`
+- Database not committed to version control
+- Secure API endpoints with proper validation
 
 ## 🤝 Contributing
 
 1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Submit a pull request
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
-## �� License
+## 📄 License
 
-This project is licensed under the MIT License.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ## 🆘 Support
 
-For support, please contact:
-- Email: support@shopassist.ai
-- GitHub Issues: [Create an issue](https://github.com/your-repo/issues)
+- **Issues**: [GitHub Issues](https://github.com/yourusername/multi-agent/issues)
+- **Documentation**: [Project Wiki](https://github.com/yourusername/multi-agent/wiki)
+- **Email**: your.email@example.com
 
 ## 🙏 Acknowledgments
 
-- CrewAI for the multi-agent framework
-- Google for the Gemini API
-- FastAPI and Streamlit communities
+- Google Gemini AI for language model capabilities
+- FastAPI for the robust backend framework
+- Streamlit for the intuitive frontend
+- CrewAI for multi-agent architecture inspiration
+
+---
+
+**Made with ❤️ for the e-commerce community**
